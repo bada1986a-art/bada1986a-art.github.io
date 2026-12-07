@@ -25,7 +25,9 @@ self.addEventListener('activate', function (e) {
     caches.keys()
       .then(function (keys) {
         return Promise.all(keys.map(function (k) {
-          if (k !== CACHE) return caches.delete(k);
+          /* 이 앱(budget-*)의 옛 캐시만 지웁니다.
+             같은 주소의 가족 기록장 캐시(family-record-v5)는 건드리지 않아요. */
+          if (k !== CACHE && k.indexOf('budget-') === 0) return caches.delete(k);
         }));
       })
       .then(function () { return self.clients.claim(); })
