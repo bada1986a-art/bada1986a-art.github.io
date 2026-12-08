@@ -1,7 +1,7 @@
 /* 우리 집 가계부 · service worker
    앱 화면은 오프라인에서도 열리고, 기록은 원래 이 기기 브라우저에만 저장됩니다.
-   가족 기록장(루트)의 캐시와 섞이지 않도록 이름을 budget-v1로 따로 씁니다. */
-var CACHE = 'budget-v1';
+   가족 기록장(루트)의 캐시와 섞이지 않도록 이름을 budget-v2로 따로 씁니다. */
+var CACHE = 'budget-v2';
 var ASSETS = [
   './',
   './index.html',

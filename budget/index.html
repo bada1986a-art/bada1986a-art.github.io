@@ -321,7 +321,7 @@ a{color:inherit}
 /* ---------- bottom nav ---------- */
 .tabbar{
   position:fixed;left:0;right:0;bottom:0;z-index:50;
-  display:grid;grid-template-columns:repeat(4,1fr);
+  display:grid;grid-template-columns:repeat(5,1fr);
   gap:2px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));
   background:rgba(255,253,245,.96);
   border-top:1.5px solid #F3E9D6;
@@ -331,7 +331,7 @@ a{color:inherit}
 }
 .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;border-radius:14px;color:#A8967F;transition:all .15s ease}
 .tab svg{width:21px;height:21px}
-.tab span{font-size:10.5px;font-weight:800;letter-spacing:-.3px}
+.tab span{font-size:9.8px;font-weight:800;letter-spacing:-.4px;white-space:nowrap}
 .tab.on{background:linear-gradient(180deg,#E7F8EE,#D8F2E3);color:#2E8F63;box-shadow:0 3px 10px rgba(120,190,155,.25)}
 
 /* ---------- modal ---------- */
@@ -403,8 +403,84 @@ a{color:inherit}
 .cat-manage .cdot{width:9px;height:9px;border-radius:50%}
 .cat-manage .mini-btn{margin-left:auto;width:28px;height:28px;font-size:11px}
 
+/* ---------- finance (현금흐름 · 자산·부채 · 재무비율) ---------- */
+.seg{display:flex;gap:5px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:4px;box-shadow:var(--shadow-sm);margin-bottom:12px}
+.seg button{flex:1;border-radius:12px;padding:9px 2px;font-size:12.5px;font-weight:800;color:#A8967F;letter-spacing:-.4px;white-space:nowrap}
+.seg button.on{background:linear-gradient(180deg,#E7F8EE,#D8F2E3);color:#2E8F63;box-shadow:0 2px 8px rgba(120,190,155,.22)}
+.m-label{font-size:11.5px;font-weight:800;color:#8E7A61;margin-bottom:1px}
+.mbig{font-size:30px;font-weight:800;letter-spacing:-1.1px;line-height:1.15;font-variant-numeric:tabular-nums;color:#2E4B3B;word-break:break-all}
+.mbig small{font-size:14px;font-weight:800;margin-left:2px;letter-spacing:0;color:#60786A}
+.mbig.neg{color:var(--red)}
+.mbig.neg small{color:var(--red)}
+.mbig.sm{font-size:23px;letter-spacing:-.7px}
+.msub{font-size:11.5px;font-weight:800;color:var(--muted);margin-top:1px}
+.finrow{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:10px 0;border-bottom:1.5px dashed #F2E8D6}
+.finrow:last-child{border-bottom:0}
+.fin-l{flex:1;min-width:0;display:flex;flex-direction:column}
+.fin-t{font-size:13.5px;font-weight:800;color:#4B3B2E;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin-s{font-size:11px;color:var(--muted);font-weight:700;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fin-a{flex:0 0 auto;text-align:right;font-size:14px;font-weight:800;font-variant-numeric:tabular-nums;color:#3D3029;white-space:nowrap}
+.fin-a small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);margin-top:1px}
+.fin-none{font-size:12px;font-weight:800;color:#B9A88F;border:1.5px dashed #E7D9C2;border-radius:9px;padding:3px 8px}
+.bucket-head{display:flex;align-items:center;gap:8px;margin:4px 0 3px}
+.bucket-name{font-size:13.5px;font-weight:800;color:#5B4A3C}
+.bucket-sum{margin-left:auto;font-size:13px;font-weight:800;font-variant-numeric:tabular-nums;color:#8A6414}
+.auto-box{background:#FFFCF2;border:1.5px dashed #EFDFB8;border-radius:16px;padding:11px 12px;margin-top:6px}
+.auto-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.auto-tag{font-size:10.5px;font-weight:800;color:#2E8F63;background:#E9F8F0;border:1px solid #CDEBD9;border-radius:999px;padding:2px 7px}
+.auto-note{font-size:11px;color:#A8957C;font-weight:700}
+.auto-val{font-size:19px;font-weight:800;letter-spacing:-.6px;font-variant-numeric:tabular-nums;margin-top:5px;color:#3D3029}
+.auto-val .auto-man{font-size:11.5px;font-weight:800;color:var(--muted);margin-left:4px}
+.cf-line{display:flex;align-items:baseline;gap:8px;padding:7px 0;border-bottom:1.5px dashed #F2E8D6;font-size:13px}
+.cf-line:last-child{border-bottom:0}
+.cf-line.strong{font-weight:800;border-bottom:0;border-top:1.5px solid #EFE2C4;margin-top:2px}
+.cf-l{flex:1;min-width:0;color:#6E5B49;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cf-line.strong .cf-l{color:#4B3B2E;font-weight:800}
+.cf-tag{font-size:10px;font-weight:800;color:#2E8F63;background:#E9F8F0;border:1px solid #CDEBD9;border-radius:999px;padding:1px 6px}
+.cf-r{flex:0 0 auto;font-weight:800;font-variant-numeric:tabular-nums;color:#4B3B2E;white-space:nowrap}
+.cf-man{font-size:10.5px;font-weight:800;color:var(--muted);margin-left:3px}
+.tot-line{display:flex;align-items:baseline;gap:8px;margin-top:10px;border-top:1.5px dashed #DDECF8;padding-top:9px}
+.tot-line .t{font-size:12.5px;font-weight:800;color:#8E7A61}
+.tot-line .v{margin-left:auto;font-size:15px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ratio{padding:12px 0;border-bottom:1.5px dashed #F2E8D6}
+.ratio:last-child{border-bottom:0}
+.r-top{display:flex;align-items:flex-start;gap:8px}
+.r-name{font-size:13.5px;font-weight:800;color:#4B3B2E}
+.r-formula{font-size:10.5px;color:var(--muted2);font-weight:700;margin-top:1px;line-height:1.4}
+.r-val{margin-left:auto;font-size:21px;font-weight:800;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.1;white-space:nowrap}
+.r-val.st-ok{color:#3F9E72}.r-val.st-warn{color:#B98B20}.r-val.st-bad{color:#D9666B}.r-val.st-na{color:#C0B29D}
+.r-bar{position:relative;height:9px;border-radius:999px;background:#F2EDE2;overflow:hidden;margin:8px 0 5px}
+.r-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#9EDCB8,#6FC79B)}
+.r-bar i.st-warn{background:linear-gradient(90deg,#FFDF9B,#F0C566)}
+.r-bar i.st-bad{background:linear-gradient(90deg,#F3A6A4,#DB7376)}
+.r-tick{position:absolute;top:-2px;bottom:-2px;width:2px;background:#B7A88E;border-radius:2px;opacity:.85}
+.r-meta{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted);font-weight:800}
+.r-meta .r-need{margin-left:auto;color:#B4653F}
+.r-note{font-size:11.5px;font-weight:800;color:#6E5B49;margin-top:4px;line-height:1.45;word-break:break-word}
+.r-note.st-warn{color:#A8791D}.r-note.st-bad{color:#C0565C}.r-note.st-na{color:var(--muted2);font-weight:700}
+.r-note .r-note2{display:block;font-size:10.5px;color:var(--muted2);font-weight:700;margin-top:1px}
+.r-edit{display:inline-flex;margin-top:6px;font-size:11px;font-weight:800;color:#4C90C9;background:var(--blue-2);border:1.5px solid #CDE6FB;border-radius:10px;padding:5px 9px}
+.imp-list{max-height:44vh;overflow:auto;margin:0 -2px}
+.imp-row{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:9px 2px;border-bottom:1.5px dashed #F2E8D6}
+.imp-row:last-child{border-bottom:0}
+.imp-row .chk{border-color:#E4D6BF;background:#fff}
+.imp-row .chk svg{opacity:0;transform:scale(.6)}
+.imp-row.on .chk{background:#4CAF7D;border-color:#4CAF7D}
+.imp-row.on .chk svg{opacity:1;transform:scale(1)}
+.imp-row.dup{opacity:.45}
+.imp-l{flex:1;min-width:0;display:flex;flex-direction:column}
+.imp-n{font-size:13px;font-weight:800;color:#4B3B2E}
+.imp-s{font-size:11px;color:var(--muted);font-weight:700;margin-top:1px}
+.fp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:9px}
+.fp{background:rgba(255,255,255,.78);border:1.5px solid var(--line);border-radius:14px;padding:8px 7px;min-width:0}
+.fp-l{font-size:10.5px;font-weight:800;color:var(--muted)}
+.fp-v{font-size:13px;font-weight:800;color:#4B3B2E;margin-top:2px;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
 @media (max-width:365px){
   .brand h1{font-size:20px}
+  .mbig{font-size:26px}
+  .seg button{font-size:11.5px}
+  .fp-v{font-size:12px}
   .brand .mark{width:32px;height:32px}
   .b-num{font-size:34px}
   .go-record{font-size:11px;padding:0 9px}
@@ -447,6 +523,16 @@ a{color:inherit}
 
 var STORE_KEY = 'budget.v1';
 var DEFAULT_CATS = ['식비','교통','교육','의료','생활','기타'];
+/* 자산현황 서식(수민님이 보내신 엑셀) 그대로의 항목 */
+var ASSET_ROWS = [
+  { k:'cma',     name:'예비금(CMA)' },
+  { k:'deposit', name:'저축성자산(예금)' },
+  { k:'saving',  name:'저축성자산(적금)' },
+  { k:'pension', name:'저축성자산(연금저축/IRP)' },
+  { k:'invest',  name:'투자자산(주식/ISA)' },
+  { k:'house',   name:'거주부동산' },
+  { k:'car',     name:'자동차' }
+];
 var CAT_COLORS = ['#F0A46B','#7FC0E8','#8BCB9A','#E38FAC','#B49BDB','#E2C271','#63C4BC','#C9907B','#8FA9D8','#D9A0C9','#A8C98A','#D8B48F'];
 
 /* ---------------- utils ---------------- */
@@ -501,9 +587,14 @@ function probeStorage(){
   } catch(e){ storageBlocked = true; return false; }
 }
 
+function emptyAssets(){
+  var vals = {}, monthly = {};
+  ASSET_ROWS.forEach(function(r){ vals[r.k] = 0; monthly[r.k] = 0; });
+  return { asOf: '', vals: vals, monthly: monthly };
+}
 function freshState(){
   return {
-    version: 1,
+    version: 2,
     tab: 'home',
     month: ymKey(new Date()),
     year: new Date().getFullYear(),
@@ -512,6 +603,13 @@ function freshState(){
     expenses: [],
     fixed: [],
     fixedChecks: {},
+    /* --- 재무표 3종 (현금흐름 · 자산부채 · 재무비율) --- */
+    finTab: 'cf',
+    units: 'won',
+    earners: ['남편', '아내'],
+    cf: {},
+    assets: emptyAssets(),
+    debts: [],
     savedAt: 0
   };
 }
@@ -533,6 +631,55 @@ function cleanFixed(x){
   return { id: x.id || uid(), name: name,
            amount: Math.max(0, Math.round(+x.amount || 0)),
            day: clampInt(+x.day || 1, 1, 31) };
+}
+
+function cleanNameItem(x){
+  if (!x || typeof x !== 'object') return null;
+  var name = String(x.name == null ? '' : x.name).trim().slice(0, 20);
+  if (!name) return null;
+  return { id: x.id || uid(), name: name, amount: Math.max(0, Math.round(+x.amount || 0)) };
+}
+function cleanCf(p){
+  var out = {};
+  if (!p || typeof p !== 'object') return out;
+  Object.keys(p).forEach(function(mk){
+    if (!/^\d{4}-\d{2}$/.test(mk)) return;
+    var r = p[mk];
+    if (!r || typeof r !== 'object') return;
+    var rec = { inc: [0, 0], non: [], sav: [], ins: 0 };
+    if (Array.isArray(r.inc)){
+      rec.inc[0] = Math.max(0, Math.round(+r.inc[0] || 0));
+      rec.inc[1] = Math.max(0, Math.round(+r.inc[1] || 0));
+    }
+    if (Array.isArray(r.non)) r.non.forEach(function(x){ var c = cleanNameItem(x); if (c && rec.non.length < 20) rec.non.push(c); });
+    if (Array.isArray(r.sav)) r.sav.forEach(function(x){ var c = cleanNameItem(x); if (c && rec.sav.length < 20) rec.sav.push(c); });
+    rec.ins = Math.max(0, Math.round(+r.ins || 0));
+    out[mk] = rec;
+  });
+  return out;
+}
+function cleanAssets(p){
+  var a = emptyAssets();
+  if (!p || typeof p !== 'object') return a;
+  if (/^\d{4}-\d{2}-\d{2}$/.test(String(p.asOf || ''))) a.asOf = String(p.asOf);
+  ['vals', 'monthly'].forEach(function(g){
+    if (p[g] && typeof p[g] === 'object'){
+      ASSET_ROWS.forEach(function(r){ a[g][r.k] = Math.max(0, Math.round(+p[g][r.k] || 0)); });
+    }
+  });
+  return a;
+}
+function cleanDebt(x){
+  if (!x || typeof x !== 'object') return null;
+  var name = String(x.name || '').trim().slice(0, 20);
+  if (!name) return null;
+  return {
+    id: x.id || uid(), name: name,
+    balance: Math.max(0, Math.round(+x.balance || 0)),
+    monthly: Math.max(0, Math.round(+x.monthly || 0)),
+    term: String(x.term || '').trim().slice(0, 16),
+    rate: Math.max(0, Math.min(99, Math.round((+x.rate || 0) * 100) / 100))
+  };
 }
 
 function mergeDefaults(p){
@@ -576,9 +723,24 @@ function mergeDefaults(p){
       if (Object.keys(out).length) s.fixedChecks[mk] = out;
     });
   }
+  /* 재무표 3종: 예전 백업(이 항목이 없던 시절)도 그대로 열립니다. */
+  if (Array.isArray(p.earners)){
+    var en = ['남편', '아내'];
+    for (var ei = 0; ei < 2; ei++){
+      var enm = String(p.earners[ei] == null ? '' : p.earners[ei]).trim();
+      if (enm) en[ei] = enm.slice(0, 8);
+    }
+    s.earners = en;
+  }
+  s.cf = cleanCf(p.cf);
+  s.assets = cleanAssets(p.assets);
+  if (Array.isArray(p.debts)) p.debts.forEach(function(x){ var d = cleanDebt(x); if (d) s.debts.push(d); });
+  if (p.finTab === 'cf' || p.finTab === 'assets' || p.finTab === 'ratios') s.finTab = p.finTab;
+  if (p.units === 'won' || p.units === 'man') s.units = p.units;
+
   if (/^\d{4}-\d{2}$/.test(String(p.month||''))) s.month = String(p.month);
   if (+p.year >= 2000 && +p.year <= 2100) s.year = Math.round(+p.year);
-  if (['home','fixed','cats','year'].indexOf(p.tab) >= 0) s.tab = p.tab;
+  if (['home','fixed','cats','year','finance'].indexOf(p.tab) >= 0) s.tab = p.tab;
   if (+p.savedAt > 0) s.savedAt = +p.savedAt;
   return s;
 }
@@ -653,6 +815,163 @@ function yearRows(y){
   return { rows: out, max: max };
 }
 
+/* ---------------- finance derived ---------------- */
+function cfRec(mk){
+  if (!S.cf[mk]) S.cf[mk] = { inc:[0,0], non:[], sav:[], ins:0 };
+  return S.cf[mk];
+}
+function cfHas(mk){
+  var r = S.cf[mk];
+  if (!r) return false;
+  return !!(r.inc[0] || r.inc[1] || r.ins || r.non.length || r.sav.length);
+}
+function itemSum(list){
+  return (list || []).reduce(function(a, x){ return a + (+x.amount || 0); }, 0);
+}
+function incOf(mk){ var r = S.cf[mk]; return r ? ((+r.inc[0] || 0) + (+r.inc[1] || 0)) : 0; }
+function nonOf(mk){ var r = S.cf[mk]; return r ? itemSum(r.non) : 0; }
+function savOf(mk){ var r = S.cf[mk]; return r ? itemSum(r.sav) : 0; }
+function insOf(mk){ var r = S.cf[mk]; return r ? (+r.ins || 0) : 0; }
+function consOf(mk){ return spentOf(mk); }
+function outflowOf(mk){ return nonOf(mk) + consOf(mk); }   /* 재무비율의 '월지출' */
+function assetVal(k){ return Math.round(+(((S.assets || {}).vals || {})[k]) || 0); }
+function assetMonthly(k){ return Math.round(+(((S.assets || {}).monthly || {})[k]) || 0); }
+function assetTotal(){ return ASSET_ROWS.reduce(function(a, r){ return a + assetVal(r.k); }, 0); }
+function assetMonthlyTotal(){ return ASSET_ROWS.reduce(function(a, r){ return a + assetMonthly(r.k); }, 0); }
+function debtTotal(){ return S.debts.reduce(function(a, x){ return a + (+x.balance || 0); }, 0); }
+function debtMonthlyTotal(){ return S.debts.reduce(function(a, x){ return a + (+x.monthly || 0); }, 0); }
+function netWorth(){ return assetTotal() - debtTotal(); }
+function prevCfMonth(mk){
+  var probe = shiftMonth(mk, -1);
+  for (var i = 0; i < 24; i++){
+    if (cfHas(probe)) return probe;
+    probe = shiftMonth(probe, -1);
+  }
+  return '';
+}
+
+/* 만원 단위 표기: 1,200,000 → 120만원 / 1,235,000 → 123만 5,000원 */
+function manWon(n){
+  n = Math.round(+n || 0);
+  var neg = n < 0, a = Math.abs(n);
+  var m = Math.floor(a / 10000), r = a % 10000;
+  var sgn = neg ? '-' : '';
+  if (!m) return sgn + num(r) + '원';
+  if (!r) return sgn + num(m) + '만원';
+  return sgn + num(m) + '만 ' + num(r) + '원';
+}
+function pctText(v){
+  if (v == null || !isFinite(v)) return '-';
+  var r = Math.round(v * 10) / 10;
+  return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)) + '%';
+}
+function multText(v){
+  if (v == null || !isFinite(v)) return '-';
+  var r = Math.round(v * 10) / 10;
+  return (r % 1 === 0 ? r.toFixed(0) : r.toFixed(1)) + '배';
+}
+/* 큰 금액 한 벌: 고른 단위로 크게, 다른 단위를 작게 */
+function bigMoney(n, cls){
+  n = Math.round(+n || 0);
+  var neg = n < 0, a = Math.abs(n);
+  var main = (S.units === 'man') ? manWon(a) : (num(a) + '<small>원</small>');
+  var sub = !a ? '' : ((S.units === 'man') ? (num(a) + '원') : manWon(a));
+  return '<div class="mbig' + (neg ? ' neg' : '') + (cls ? ' ' + cls : '') + '">' +
+    (neg ? '-' : '') + main + '</div>' + (sub ? '<div class="msub">' + sub + '</div>' : '');
+}
+function cfLine(label, amount, tag, strong){
+  return '<div class="cf-line' + (strong ? ' strong' : '') + '">' +
+    '<span class="cf-l">' + label + (tag ? ' <span class="cf-tag">' + tag + '</span>' : '') + '</span>' +
+    '<span class="cf-r">' + won(amount) + '<span class="cf-man">' + manWon(amount) + '</span></span>' +
+  '</div>';
+}
+
+/* 재무비율 5가지 — 수민님이 보내신 재무현황 서식 */
+function ratioList(mk){
+  var inc = incOf(mk), non = nonOf(mk), cons = consOf(mk), sav = savOf(mk);
+  var exp = non + cons, ins = insOf(mk);
+  var cma = assetVal('cma'), debtM = debtMonthlyTotal();
+  var out = [];
+
+  /* 1) 가계수지 = 월지출 / 총수입, 목표 80% 이하 */
+  var A = { key:'bal', name:'가계수지', formula:'월지출 ÷ 총수입', target:'80% 이하',
+            dir:'lower', targetVal:80, scale:100, state:'na', disp:'-' };
+  if (inc > 0){
+    A.val = exp / inc * 100;
+    A.disp = pctText(A.val);
+    A.state = A.val <= 80 ? 'ok' : (A.val <= 88 ? 'warn' : 'bad');
+    if (A.val > 80){
+      var cut = exp - Math.round(inc * 0.8);
+      var add = Math.round(exp / 0.8) - inc;
+      A.need = cut;
+      A.note = '월 지출을 ' + won(cut) + ' 줄이거나, 수입을 ' + won(add) + ' 늘려야 해요';
+      A.note2 = '만원으로 보면 지출 ' + manWon(cut) + ' · 수입 ' + manWon(add);
+    } else A.note = '목표 안에서 쓰고 있어요';
+  } else A.note = '소득을 먼저 적으면 계산돼요';
+  out.push(A);
+
+  /* 2) 총저축 = 월저축 / 총수입, 목표 20% 이상 */
+  var B = { key:'sav', name:'총저축', formula:'월저축 ÷ 총수입', target:'20% 이상',
+            dir:'higher', targetVal:20, scale:40, state:'na', disp:'-' };
+  if (inc > 0){
+    B.val = sav / inc * 100;
+    B.disp = pctText(B.val);
+    B.state = B.val >= 20 ? 'ok' : (B.val >= 14 ? 'warn' : 'bad');
+    if (B.val < 20){
+      B.need = Math.round(inc * 0.2) - sav;
+      B.note = '저축을 월 ' + won(B.need) + ' 더 하면 목표예요 (' + manWon(B.need) + ')';
+    } else B.note = '목표를 채웠어요';
+  } else B.note = '소득을 먼저 적으면 계산돼요';
+  out.push(B);
+
+  /* 3) 비상예비자금 = 예비금 / 총지출, 목표 3배 이상 */
+  var C = { key:'emg', name:'비상예비자금', formula:'예비금 ÷ 총지출', target:'3배 이상',
+            dir:'higher', targetVal:3, scale:6, state:'na', disp:'-' };
+  if (exp > 0){
+    C.val = cma / exp;
+    C.disp = multText(C.val);
+    C.state = C.val >= 3 ? 'ok' : (C.val >= 2 ? 'warn' : 'bad');
+    if (C.val < 3){
+      C.need = Math.round(exp * 3) - cma;
+      C.note = '예비금을 ' + won(C.need) + ' 더 모으면 3배예요 (' + manWon(C.need) + ')';
+    } else C.note = '3배를 넘게 모았어요';
+    if (!cma) C.note2 = '자산·부채 화면에서 예비금(CMA)을 적으면 채워져요';
+  } else C.note = '지출을 먼저 적으면 계산돼요';
+  out.push(C);
+
+  /* 4) 보험료 = 보험료 / 총수입, 목표 15% 이하 */
+  var D = { key:'ins', name:'보험료', formula:'보험료 ÷ 총수입', target:'15% 이하',
+            dir:'lower', targetVal:15, scale:30, state:'na', disp:'-' };
+  if (inc > 0){
+    D.val = ins / inc * 100;
+    D.disp = pctText(D.val);
+    D.state = D.val <= 15 ? 'ok' : (D.val <= 17 ? 'warn' : 'bad');
+    if (D.val > 15){
+      D.need = ins - Math.round(inc * 0.15);
+      D.note = '보험료를 월 ' + won(D.need) + ' 줄이면 목표예요 (' + manWon(D.need) + ')';
+    } else D.note = ins ? '목표 안이에요' : '보험료를 적으면 계산돼요 (지금은 0원)';
+    if (!ins) D.note2 = '건강보험료는 비소비지출에, 실손·생명보험료는 여기에 적어 주세요';
+  } else D.note = '소득을 먼저 적으면 계산돼요';
+  out.push(D);
+
+  /* 5) 총부채상환 = 총부채상환액 / 총수입, 목표 30% 이하 */
+  var E = { key:'debt', name:'총부채상환', formula:'총부채상환액 ÷ 총수입', target:'30% 이하',
+            dir:'lower', targetVal:30, scale:60, state:'na', disp:'-' };
+  if (inc > 0){
+    E.val = debtM / inc * 100;
+    E.disp = pctText(E.val);
+    E.state = E.val <= 30 ? 'ok' : (E.val <= 35 ? 'warn' : 'bad');
+    if (E.val > 30){
+      E.need = debtM - Math.round(inc * 0.3);
+      E.note = '월 상환액을 ' + won(E.need) + ' 줄이면 목표예요 (' + manWon(E.need) + ')';
+    } else E.note = debtM ? '목표 안이에요' : '등록한 대출이 없어요 (0원)';
+    if (!debtM) E.note2 = '자산·부채 화면에서 대출의 월납입금을 적으면 채워져요';
+  } else E.note = '소득을 먼저 적으면 계산돼요';
+  out.push(E);
+
+  return out;
+}
+
 /* ---------------- toast ---------------- */
 var toastTimer = null;
 function toast(msg){
@@ -708,6 +1027,7 @@ var ICONS = {
   repeat: '<path d="M4.6 9.4a5 5 0 0 1 5-4.4h7.2"/><path d="M14.4 2.6 17.6 5 14.4 7.4"/><path d="M19.4 14.6a5 5 0 0 1-5 4.4H7.2"/><path d="M9.6 21.4 6.4 19 9.6 16.6"/>',
   chart: '<path d="M4 20.4h16"/><rect x="6" y="12" width="3.2" height="6.2" rx="1.2"/><rect x="11" y="7.6" width="3.2" height="10.6" rx="1.2"/><rect x="16" y="10" width="3.2" height="8.2" rx="1.2"/>',
   pie: '<path d="M11 3.8a8.3 8.3 0 1 0 9.2 9.2H11Z"/><path d="M13.6 2.6a8.3 8.3 0 0 1 7.8 7.8h-7.8Z"/>',
+  gauge: '<path d="M3.8 16.6a8.2 8.2 0 1 1 16.4 0"/><path d="M12 16.6 16.4 10.6"/><circle cx="12" cy="16.6" r="1.6" fill="currentColor" stroke="none"/><path d="M6.6 19.4h10.8"/>',
   cat: '<path d="M4.4 12a7.6 7.6 0 1 1 15.2 0c0 4.2-3.4 7.6-7.6 7.6H4.4v-7.6Z"/><circle cx="9" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="12.4" cy="11.4" r=".9" fill="currentColor" stroke="none"/><circle cx="15.8" cy="11.4" r=".9" fill="currentColor" stroke="none"/>',
   plus: '<path d="M12 5v14M5 12h14"/>'
 };
@@ -723,6 +1043,7 @@ var TABS = [
   { id:'home',  label:'이번 달', icon:'home' },
   { id:'fixed', label:'고정지출', icon:'repeat' },
   { id:'cats',  label:'합계',   icon:'pie' },
+  { id:'finance', label:'재무', icon:'gauge' },
   { id:'year',  label:'결산',   icon:'chart' }
 ];
 
@@ -747,7 +1068,7 @@ function render(){
   renderDateline();
   renderTabs();
   var v = document.getElementById('view');
-  var fn = { home:renderHome, fixed:renderFixed, cats:renderCats, year:renderYear }[S.tab] || renderHome;
+  var fn = { home:renderHome, fixed:renderFixed, cats:renderCats, finance:renderFinance, year:renderYear }[S.tab] || renderHome;
   v.innerHTML = fn();
   if (window.scrollY !== y) window.scrollTo(0, y);
   save();
@@ -874,6 +1195,7 @@ function renderHome(){
   '</div>';
   h += fixedAlert();
   h += catPreviewCard();
+  h += financePreviewCard();
 
   h += '<section class="card">' +
     '<div class="ledger-title"><span>🧾 ' + (fromYm(mk).getMonth()+1) + '월 지출</span>' +
@@ -1037,6 +1359,255 @@ function renderYear(){
 }
 
 /* =========================================================
+   FINANCE — 현금흐름 / 자산·부채 / 재무비율
+   ========================================================= */
+function finSeg(){
+  var items = [['cf', '현금흐름'], ['assets', '자산·부채'], ['ratios', '재무비율']];
+  return '<div class="seg">' + items.map(function(x){
+    return '<button class="' + (S.finTab === x[0] ? 'on' : '') + '" data-act="finTab" data-f="' + x[0] + '">' + x[1] + '</button>';
+  }).join('') + '</div>' +
+  '<div class="row" style="justify-content:flex-end;margin:-4px 0 9px">' + unitToggle() + '</div>';
+}
+function unitToggle(){
+  return '<button class="pill soft-yellow" data-act="unitToggle" style="font-size:11px;padding:5px 9px">' +
+    '단위 <b>' + (S.units === 'man' ? '만원' : '원') + '</b> 바꾸기</button>';
+}
+function renderFinance(){
+  if (S.finTab === 'assets') return renderAssets();
+  if (S.finTab === 'ratios') return renderRatios();
+  return renderCashflow();
+}
+
+function incomeRow(i, name, amount){
+  return '<button class="finrow" data-act="cfIncome" data-i="' + i + '">' +
+    '<span class="fin-l"><span class="fin-t">' + esc(name || (i ? '아내' : '남편')) + '</span>' +
+      '<span class="fin-s">월평균소득 · 눌러서 고치기</span></span>' +
+    '<span class="fin-a">' + (amount ? num(amount) + '<small>' + manWon(amount) + '</small>' : '<span class="fin-none">적기</span>') + '</span>' +
+  '</button>';
+}
+function cfItemRow(b){ return function(x){
+  return '<button class="finrow" data-act="cfItemEdit" data-b="' + b + '" data-id="' + x.id + '">' +
+    '<span class="fin-l"><span class="fin-t">' + esc(x.name) + '</span></span>' +
+    '<span class="fin-a">' + num(x.amount) + '<small>' + manWon(x.amount) + '</small></span>' +
+    '<span style="font-size:12px;color:#C0AF95">✏️</span>' +
+  '</button>';
+}; }
+
+function renderCashflow(){
+  var mk = S.month;
+  var r = S.cf[mk] || null;
+  var i1 = r ? (+r.inc[0] || 0) : 0, i2 = r ? (+r.inc[1] || 0) : 0;
+  var inc = i1 + i2, non = nonOf(mk), cons = consOf(mk), sav = savOf(mk);
+  var total = non + cons + sav;
+  var monthTxt = (fromYm(mk).getMonth() + 1) + '월';
+  var h = finSeg() + monthNav();
+
+  if (!cfHas(mk) && prevCfMonth(mk)){
+    h += '<button class="dashed-add" data-act="cfCopyPrev" style="margin-bottom:12px">↩︎ ' +
+      monthLabel(prevCfMonth(mk)) + '에 적은 값을 그대로 가져오기</button>';
+  }
+
+  /* 소득 */
+  h += '<section class="card blue">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">💰</span>월평균소득</div>' +
+      '<span class="pill soft-blue">' + monthTxt + '</span></div>' +
+    '<p class="sec-sub">두 사람 소득을 적으면 총수입이 계산돼요. 이름은 눌러서 바꿀 수 있어요.</p>' +
+    incomeRow(0, S.earners[0], i1) +
+    incomeRow(1, S.earners[1], i2) +
+    '<div style="margin-top:10px;border-top:1.5px dashed #DDECF8;padding-top:9px">' +
+      '<div class="m-label">총수입 (두 사람 합계)</div>' + bigMoney(inc) +
+    '</div>' +
+  '</section>';
+
+  /* 지출 */
+  h += '<section class="card">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">🧾</span>지출</div>' +
+      '<span class="pill soft-red">합계 <b>' + manWon(non + cons) + '</b></span></div>' +
+    '<div class="bucket-head"><span class="bucket-name">비소비지출</span>' +
+      '<span class="bucket-sum">' + manWon(non) + '</span></div>' +
+    '<p class="sec-sub" style="margin:0 0 4px">대출이자·자동차세·건강보험료처럼 매달 나가는 고정성 지출이에요.</p>' +
+    (r && r.non.length ? r.non.map(cfItemRow('non')).join('') : '<div class="empty" style="padding:10px 6px">아직 적은 항목이 없어요</div>') +
+    '<div class="row" style="gap:7px;margin-top:8px">' +
+      '<button class="dashed-add" data-act="cfItemAdd" data-b="non" style="flex:1">＋ 비소비지출 추가</button>' +
+      '<button class="btn ghost" data-act="cfImport" data-b="non" style="flex:0 0 auto;padding:11px 12px;font-size:12px">고정지출에서</button>' +
+    '</div>' +
+    '<div class="bucket-head" style="margin-top:15px"><span class="bucket-name">소비지출</span>' +
+      '<span class="bucket-sum">' + manWon(cons) + '</span></div>' +
+    '<div class="auto-box">' +
+      '<div class="auto-top"><span class="auto-tag">자동 계산</span>' +
+        '<span class="auto-note">이번 달 지출 내역을 그대로 더해요</span></div>' +
+      '<div class="auto-val">' + won(cons) + '<span class="auto-man">= ' + manWon(cons) + '</span></div>' +
+      '<button class="btn block" data-act="goHomeExpense" style="margin-top:8px;padding:10px;font-size:12.5px">지출 내역 보기 · 적기 →</button>' +
+    '</div>' +
+  '</section>';
+
+  /* 저축 */
+  h += '<section class="card mint">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">🐷</span>저축</div>' +
+      '<span class="pill soft-mint">합계 <b>' + manWon(sav) + '</b></span></div>' +
+    '<p class="sec-sub">적금·연금·ISA처럼 모으는 돈이에요.</p>' +
+    (r && r.sav.length ? r.sav.map(cfItemRow('sav')).join('') : '<div class="empty" style="padding:10px 6px">아직 적은 항목이 없어요</div>') +
+    '<div class="row" style="gap:7px;margin-top:8px">' +
+      '<button class="dashed-add" data-act="cfItemAdd" data-b="sav" style="flex:1">＋ 저축 항목 추가</button>' +
+      '<button class="btn ghost" data-act="cfImport" data-b="sav" style="flex:0 0 auto;padding:11px 12px;font-size:12px">고정지출에서</button>' +
+    '</div>' +
+  '</section>';
+
+  /* 합계 */
+  var remain = inc - total;
+  h += '<section class="card yellow">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">📊</span>현금흐름 합계</div>' +
+      '<span class="pill ' + (remain < 0 ? 'soft-red' : 'soft-yellow') + '">' + monthTxt + '</span></div>' +
+    '<div style="margin-top:4px">' +
+      cfLine('비소비지출', non) +
+      cfLine('소비지출', cons, '자동') +
+      cfLine('저축', sav) +
+      cfLine('지출 합계', total, '', true) +
+    '</div>' +
+    '<div style="margin-top:10px;border-top:1.5px dashed #F6E9C6;padding-top:9px">' +
+      '<div class="m-label">남는 돈 (총수입 − 지출 합계)</div>' + bigMoney(remain, 'sm') +
+    '</div>' +
+    '<button class="btn main block" data-act="finTab" data-f="ratios" style="margin-top:10px">재무비율 보기 →</button>' +
+  '</section>';
+  h += '<p class="seg-note">소비지출은 이번 달에 적은 지출 내역을 자동으로 더해요.<br>고정지출은 여기로 가져오기 전까지 합계에 들어가지 않아요.</p>';
+  return h;
+}
+
+function assetRow(r){
+  var v = assetVal(r.k), m = assetMonthly(r.k);
+  return '<button class="finrow" data-act="assetEdit" data-k="' + r.k + '">' +
+    '<span class="fin-l"><span class="fin-t">' + r.name + '</span>' +
+      '<span class="fin-s">' + (m ? '월 납입 ' + won(m) : (v ? '월 납입 없음' : '눌러서 적기')) + '</span></span>' +
+    '<span class="fin-a">' + (v ? num(v) + '<small>' + manWon(v) + '</small>' : '<span class="fin-none">적기</span>') + '</span>' +
+  '</button>';
+}
+function debtRow(d){
+  return '<button class="finrow" data-act="debtEdit" data-id="' + d.id + '">' +
+    '<span class="fin-l"><span class="fin-t">' + esc(d.name) + '</span>' +
+      '<span class="fin-s">' + (d.term ? esc(d.term) + ' · ' : '') +
+        (d.rate ? d.rate + '% · ' : '') + '월 ' + won(d.monthly) + '</span></span>' +
+    '<span class="fin-a">' + num(d.balance) + '<small>' + manWon(d.balance) + '</small></span>' +
+  '</button>';
+}
+
+function renderAssets(){
+  var asOf = S.assets.asOf;
+  var h = finSeg();
+  h += '<section class="card blue">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">🏦</span>자산현황</div>' +
+      '<button class="pill soft-blue" data-act="asOfEdit">' + (asOf ? asOf.replace(/-/g, '.') + ' 기준' : '기준일 정하기') + '</button></div>' +
+    '<p class="sec-sub">지금 있는 돈과 물건을 최신 평가액으로 한 번만 적어 두면 돼요.</p>' +
+    ASSET_ROWS.map(assetRow).join('') +
+    '<div style="margin-top:10px;border-top:1.5px dashed #DDECF8;padding-top:9px">' +
+      '<div class="m-label">총자산</div>' + bigMoney(assetTotal()) +
+    '</div>' +
+    '<p class="sec-sub" style="margin:6px 0 0">월 납입금 합계 ' + won(assetMonthlyTotal()) + ' (' + manWon(assetMonthlyTotal()) + ')</p>' +
+  '</section>';
+
+  h += '<section class="card">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">💳</span>부채내역</div>' +
+      '<span class="pill ' + (S.debts.length ? 'soft-red' : '') + '">' + S.debts.length + '건</span></div>' +
+    '<p class="sec-sub">대출 상품마다 남은 금액과 매달 갚는 돈을 적어요. 월납입금은 재무비율의 총부채상환에 쓰여요.</p>' +
+    (S.debts.length ? S.debts.map(debtRow).join('') : '<div class="empty">등록한 대출이 없어요</div>') +
+    '<button class="dashed-add" data-act="debtAdd" style="margin-top:10px">＋ 대출 추가</button>' +
+  '</section>';
+
+  var net = netWorth();
+  h += '<section class="card yellow">' +
+    '<div class="sec-title"><span class="em">⚖️</span>합계</div>' +
+    '<div style="margin-top:5px">' +
+      cfLine('자산', assetTotal()) +
+      cfLine('부채', debtTotal()) +
+    '</div>' +
+    '<div style="margin-top:10px;border-top:1.5px dashed #F6E9C6;padding-top:9px">' +
+      '<div class="m-label">순자산 (자산 − 부채)</div>' + bigMoney(net) +
+    '</div>' +
+    (net < 0 ? '<div class="over-note">부채가 자산보다 ' + won(-net) + ' 많아요</div>' : '') +
+    '<button class="btn main block" data-act="finTab" data-f="ratios" style="margin-top:10px">재무비율 보기 →</button>' +
+  '</section>';
+  h += '<p class="seg-note">자산·부채는 달마다 따로 두지 않고, 가장 최근에 적은 한 벌만 써요.<br>기준일을 적어 두면 언제 기준인지 함께 보여요.</p>';
+  return h;
+}
+
+function ratioBar(r){
+  var w = 0, tick = 0;
+  if (r.val != null && isFinite(r.val)) w = Math.min(100, Math.max(0, r.val / r.scale * 100));
+  tick = Math.min(100, Math.max(0, r.targetVal / r.scale * 100));
+  var cls = r.state === 'warn' ? 'st-warn' : (r.state === 'bad' ? 'st-bad' : '');
+  return '<div class="r-bar"><i class="' + cls + '" style="width:' + w.toFixed(1) + '%"></i>' +
+    '<span class="r-tick" style="left:' + tick.toFixed(1) + '%"></span></div>';
+}
+function ratioBlock(r){
+  var cls = 'st-' + (r.state || 'na');
+  var badge = r.state === 'ok' ? '<span class="pill soft-mint" style="font-size:10.5px;padding:3px 8px">목표 달성</span>' :
+              r.state === 'warn' ? '<span class="pill soft-yellow" style="font-size:10.5px;padding:3px 8px">조금 더</span>' :
+              r.state === 'bad' ? '<span class="pill soft-red" style="font-size:10.5px;padding:3px 8px">개선 필요</span>' :
+              '<span class="pill" style="font-size:10.5px;padding:3px 8px">계산 전</span>';
+  return '<div class="ratio">' +
+    '<div class="r-top"><div style="min-width:0">' +
+      '<div class="r-name">' + r.name + '</div>' +
+      '<div class="r-formula">' + r.formula + ' · 목표 ' + r.target + '</div></div>' +
+      '<div class="r-val ' + cls + '">' + r.disp + '</div></div>' +
+    ratioBar(r) +
+    '<div class="r-meta"><span>' + badge + '</span>' +
+      '<span class="r-need">' + (r.need ? '개선 ' + won(r.need) : '') + '</span></div>' +
+    '<div class="r-note ' + cls + '">' + r.note +
+      (r.note2 ? '<span class="r-note2">' + r.note2 + '</span>' : '') + '</div>' +
+    (r.key === 'ins' ? '<button class="r-edit" data-act="insEdit">보험료 적기 · 고치기</button>' : '') +
+  '</div>';
+}
+
+function renderRatios(){
+  var mk = S.month;
+  var list = ratioList(mk);
+  var ready = list.filter(function(x){ return x.state !== 'na'; });
+  var okN = list.filter(function(x){ return x.state === 'ok'; }).length;
+  var h = finSeg() + monthNav();
+  h += '<section class="card blue">' +
+    '<div class="sec-head"><div class="sec-title"><span class="em">📈</span>재무현황 (재무비율)</div>' +
+      '<span class="pill ' + (ready.length && okN === ready.length ? 'soft-mint' : 'soft-blue') + '">' +
+        (ready.length ? okN + '/' + ready.length + ' 목표 달성' : '준비 중') + '</span></div>' +
+    '<p class="sec-sub">수민님이 보내 주신 서식 그대로 계산했어요. 월지출은 비소비지출 + 소비지출이에요.</p>' +
+    '<div class="row" style="justify-content:flex-end">' +
+      '<button class="pill" data-act="finTab" data-f="cf" style="font-size:11px;padding:5px 9px">입력 고치기 →</button></div>' +
+  '</section>';
+  h += '<section class="card">' + list.map(ratioBlock).join('') + '</section>';
+  h += '<p class="seg-note">셈에 쓰는 값: 총수입·비소비지출·저축·보험료는 현금흐름에서,<br>' +
+    '예비금·월 상환액은 자산·부채에서 가져와요. 소비지출은 이번 달 지출 내역 합계예요.</p>';
+  return h;
+}
+
+function fpBox(label, val){
+  return '<div class="fp"><div class="fp-l">' + label + '</div><div class="fp-v">' + val + '</div></div>';
+}
+function financePreviewCard(){
+  var mk = S.month;
+  var hasAny = cfHas(mk) || assetTotal() > 0 || S.debts.length > 0;
+  if (!hasAny){
+    return '<section class="card" style="padding:14px">' +
+      '<div class="sec-title" style="font-size:15px"><span class="em">📈</span>우리 집 재무</div>' +
+      '<p class="sec-sub" style="margin:4px 0 10px">수입과 자산을 적으면 재무비율 5가지를 자동으로 계산해 드려요.</p>' +
+      '<button class="btn block" data-act="finTab" data-f="cf" style="padding:11px;font-size:13px">현금흐름 적으러 가기 →</button>' +
+    '</section>';
+  }
+  var list = ratioList(mk);
+  var ready = list.filter(function(x){ return x.state !== 'na'; });
+  var okN = list.filter(function(x){ return x.state === 'ok'; }).length;
+  var bal = list[0];
+  return '<section class="card" style="padding:14px">' +
+    '<div class="sec-head"><div class="sec-title" style="font-size:15px"><span class="em">📈</span>우리 집 재무</div>' +
+      '<span class="pill ' + (ready.length && okN === ready.length ? 'soft-mint' : 'soft-yellow') + '" style="font-size:10.5px;padding:3px 8px">' +
+        (ready.length ? '목표 ' + okN + '/' + ready.length : '입력 중') + '</span></div>' +
+    '<div class="fp-grid">' +
+      fpBox('총수입', manWon(incOf(mk))) +
+      fpBox('순자산', manWon(netWorth())) +
+      fpBox(bal.state === 'na' ? '월지출' : '가계수지', bal.state === 'na' ? manWon(outflowOf(mk)) : bal.disp) +
+    '</div>' +
+    '<button class="btn block" data-act="finTab" data-f="ratios" style="margin-top:9px;padding:10px;font-size:12.5px">재무비율 자세히 보기 →</button>' +
+  '</section>';
+}
+
+/* =========================================================
    MODALS
    ========================================================= */
 var exCat = '식비';
@@ -1133,7 +1704,7 @@ function openSettings(){
     '<div class="protect-box">' +
       '<div class="sec-title" style="font-size:14.5px"><span class="em">💾</span>데이터</div>' +
       '<div class="prow"><div class="p-l"><div class="p-t">📦 백업 파일</div>' +
-        '<div class="p-s">예산·지출·고정지출·카테고리를 JSON 파일로 내보내고 다시 불러와요</div></div></div>' +
+        '<div class="p-s">예산·지출·고정지출·카테고리·재무(현금흐름·자산·재무비율)를 JSON 파일로 내보내고 다시 불러와요</div></div></div>' +
       '<div class="row" style="gap:7px">' +
         '<button class="btn grow" data-act="backup">내보내기</button>' +
         '<button class="btn grow" data-act="restore">불러오기</button>' +
@@ -1169,9 +1740,142 @@ function savedLabel(){
 
 function openReset(){
   var html = '<h3>정말 처음부터 시작할까요?</h3>' +
-    '<p class="hint">예산·지출·고정지출 기록이 모두 지워져요.<br>남기고 싶으면 먼저 백업 파일로 저장해 주세요.</p>' +
+    '<p class="hint">예산·지출·고정지출·재무 기록이 모두 지워져요.<br>남기고 싶으면 먼저 백업 파일로 저장해 주세요.</p>' +
     '<div class="actions"><button class="btn" data-act="closeModal">그대로 둘게요</button>' +
       '<button class="btn" data-act="resetConfirm" style="color:#C9645F;border-color:#F2CFC9">지우기</button></div>';
+  openModal(html);
+}
+
+/* ---------- finance modals ---------- */
+function openCfIncomeModal(i){
+  i = (i === 1) ? 1 : 0;
+  var r = S.cf[S.month];
+  var cur = r ? (+r.inc[i] || 0) : 0;
+  var name = S.earners[i] || (i ? '아내' : '남편');
+  var html = '<h3>' + (i ? '두 번째' : '첫 번째') + ' 소득</h3>' +
+    '<p class="hint">이름과 월평균소득을 적어 주세요. 이름은 “남편·아내”, “본인·배우자”처럼 자유롭게 바꿀 수 있어요.</p>' +
+    '<div class="field"><div class="field-label">이름</div>' +
+      '<input class="input" id="cfName" type="text" maxlength="8" value="' + esc(name) + '"></div>' +
+    '<div class="field"><div class="field-label">월평균소득</div>' +
+      '<div class="amount-row"><input class="input" id="cfAmt" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (cur ? num(cur) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+      '<button class="btn main" data-act="cfIncomeSave" data-i="' + i + '">저장</button></div>';
+  openModal(html);
+}
+
+var cfBucket = 'non', cfEditId = '';
+function openCfItemModal(b, id){
+  cfBucket = (b === 'sav') ? 'sav' : 'non';
+  cfEditId = id || '';
+  var r = S.cf[S.month];
+  var item = null;
+  if (cfEditId && r) (r[cfBucket] || []).forEach(function(x){ if (x.id === cfEditId) item = x; });
+  var label = cfBucket === 'sav' ? '저축 항목' : '비소비지출 항목';
+  var html = '<h3>' + (item ? label + ' 고치기' : label + ' 추가') + '</h3>' +
+    '<p class="hint">' + (cfBucket === 'sav'
+      ? '적금·연금·ISA처럼 모으는 돈을 항목별로 나눠 적어요.'
+      : '대출이자·자동차세·건강보험료처럼 매달 나가는 돈을 적어요.') + '</p>' +
+    '<div class="field"><div class="field-label">이름</div>' +
+      '<input class="input" id="cfItemName" type="text" maxlength="20" placeholder="예: ' + (cfBucket === 'sav' ? '적금' : '대출이자') + '" value="' + (item ? esc(item.name) : '') + '"></div>' +
+    '<div class="field"><div class="field-label">월 금액</div>' +
+      '<div class="amount-row"><input class="input" id="cfItemAmt" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (item ? num(item.amount) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+      '<button class="btn main" data-act="cfItemSave" data-b="' + cfBucket + '" data-id="' + cfEditId + '">저장</button></div>' +
+    (item ? '<div class="delrow"><button class="del-link" data-act="cfItemDel" data-b="' + cfBucket + '" data-id="' + item.id + '">이 항목 지우기</button></div>' : '');
+  openModal(html);
+}
+
+var impBucket = 'non', impSel = {};
+function normName(s){ return String(s || '').replace(/\s+/g, '').toLowerCase(); }
+function openImportModal(b){
+  impBucket = (b === 'sav') ? 'sav' : 'non';
+  impSel = {};
+  var r = S.cf[S.month];
+  var names = [];
+  if (r) r.non.concat(r.sav).forEach(function(x){ names.push(normName(x.name)); });
+  var html = '<h3>고정지출에서 가져오기</h3>' +
+    '<p class="hint">이미 넣은 항목은 빼고 보여 드려요. 넣을 항목만 골라 주세요.</p>';
+  if (!S.fixed.length){
+    html += '<div class="empty">등록한 고정지출이 없어요<br>고정지출 탭에서 먼저 등록해 주세요</div>';
+  } else {
+    html += '<div class="imp-list">';
+    S.fixed.forEach(function(f){
+      var dup = names.indexOf(normName(f.name)) >= 0;
+      if (!dup) impSel[f.id] = true;
+      html += '<button class="imp-row' + (dup ? ' dup' : ' on') + '" data-act="impPick" data-id="' + f.id + '"' + (dup ? ' disabled' : '') + '>' +
+        '<span class="chk' + (dup ? '' : ' on') + '">' + checkMark() + '</span>' +
+        '<span class="imp-l"><span class="imp-n">' + esc(f.name) + '</span>' +
+          '<span class="imp-s">' + won(f.amount) + ' · 매월 ' + f.day + '일' + (dup ? ' · 이미 넣었어요' : '') + '</span></span>' +
+      '</button>';
+    });
+    html += '</div>';
+    html += '<div class="field" style="margin-top:12px"><div class="field-label">어디에 넣을까요?</div><div class="cchips">' +
+      '<button class="cchip' + (impBucket === 'non' ? ' on' : '') + '" data-act="impBucket" data-b="non">비소비지출</button>' +
+      '<button class="cchip' + (impBucket === 'sav' ? ' on' : '') + '" data-act="impBucket" data-b="sav">저축</button></div></div>';
+  }
+  html += '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+    (S.fixed.length ? '<button class="btn main" data-act="impSave">넣기</button>' : '') + '</div>';
+  openModal(html, { focus: false });
+}
+
+function openAsOfModal(){
+  var html = '<h3>자산·부채 기준일</h3>' +
+    '<p class="hint">언제 기준으로 적은 금액인지 날짜를 남겨 둬요. 비워 두어도 돼요.</p>' +
+    '<div class="field"><div class="field-label">기준일</div>' +
+      '<input class="input" id="asOfDate" type="date" value="' + esc(S.assets.asOf || dateKey(new Date())) + '"></div>' +
+    '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+      '<button class="btn main" data-act="asOfSave">저장</button></div>';
+  openModal(html);
+}
+
+function openAssetModal(k){
+  var row = null;
+  ASSET_ROWS.forEach(function(r){ if (r.k === k) row = r; });
+  if (!row) return;
+  var v = assetVal(k), m = assetMonthly(k);
+  var html = '<h3>' + row.name + '</h3>' +
+    '<p class="hint">지금 기준으로 평가한 금액과, 매달 넣는 돈을 적어요. 없으면 0으로 두세요.</p>' +
+    '<div class="field"><div class="field-label">평가금액</div>' +
+      '<div class="amount-row"><input class="input" id="asVal" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (v ? num(v) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="field"><div class="field-label">월 납입금 (선택)</div>' +
+      '<div class="amount-row"><input class="input" id="asMon" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (m ? num(m) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+      '<button class="btn main" data-act="assetSave" data-k="' + k + '">저장</button></div>' +
+    '<div class="delrow"><button class="del-link" data-act="assetClear" data-k="' + k + '">이 항목 0으로 비우기</button></div>';
+  openModal(html);
+}
+
+var debtEditId = '';
+function openDebtModal(id){
+  var d0 = null;
+  debtEditId = id || '';
+  if (id) S.debts.forEach(function(x){ if (x.id === id) d0 = x; });
+  var html = '<h3>' + (d0 ? '대출 고치기' : '대출 추가') + '</h3>' +
+    '<p class="hint">남은 대출금과 매달 갚는 돈을 적어요. 월납입금은 총부채상환 비율에 쓰여요.</p>' +
+    '<div class="field"><div class="field-label">상품명</div>' +
+      '<input class="input" id="debtName" type="text" maxlength="20" placeholder="예: 주택담보대출" value="' + (d0 ? esc(d0.name) : '') + '"></div>' +
+    '<div class="field"><div class="field-label">대출금 (남은 금액)</div>' +
+      '<div class="amount-row"><input class="input" id="debtBal" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (d0 && d0.balance ? num(d0.balance) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="field"><div class="field-label">월납입금</div>' +
+      '<div class="amount-row"><input class="input" id="debtMon" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (d0 && d0.monthly ? num(d0.monthly) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="field"><div class="field-label">대출기간 (선택)</div>' +
+      '<input class="input" id="debtTerm" type="text" maxlength="16" placeholder="예: 36개월" value="' + (d0 ? esc(d0.term) : '') + '"></div>' +
+    '<div class="field"><div class="field-label">금리 % (선택)</div>' +
+      '<input class="input" id="debtRate" type="text" inputmode="decimal" placeholder="예: 4.2" value="' + (d0 && d0.rate ? d0.rate : '') + '"></div>' +
+    '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+      '<button class="btn main" data-act="debtSave" data-id="' + debtEditId + '">저장</button></div>' +
+    (d0 ? '<div class="delrow"><button class="del-link" data-act="debtDel" data-id="' + d0.id + '">이 대출 지우기</button></div>' : '');
+  openModal(html);
+}
+
+function openInsModal(){
+  var cur = insOf(S.month);
+  var html = '<h3>월 보험료</h3>' +
+    '<p class="hint">실손·생명·자동차 등 민간보험료를 합쳐서 적어 주세요. 건강보험료는 비소비지출에 적어요.</p>' +
+    '<div class="field"><div class="field-label">매달 내는 보험료</div>' +
+      '<div class="amount-row"><input class="input" id="insAmt" type="text" inputmode="numeric" autocomplete="off" data-money="1" placeholder="0" value="' + (cur ? num(cur) : '') + '"><span class="unit">원</span></div></div>' +
+    '<div class="actions"><button class="btn" data-act="closeModal">취소</button>' +
+      '<button class="btn main" data-act="insSave">저장</button></div>';
   openModal(html);
 }
 
@@ -1353,6 +2057,181 @@ function onAction(act, el){
       window.scrollTo({ top: 0, behavior: 'smooth' });
       return;
 
+    /* --- 재무: 현금흐름 / 자산·부채 / 재무비율 --- */
+    case 'finTab': {
+      if (d.f === 'cf' || d.f === 'assets' || d.f === 'ratios') S.finTab = d.f;
+      S.tab = 'finance'; save(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    case 'unitToggle': {
+      S.units = S.units === 'man' ? 'won' : 'man';
+      saveNow(); render();
+      toast(S.units === 'man' ? '만원 단위로 보여 드려요' : '원 단위로 보여 드려요');
+      return;
+    }
+    case 'goHomeExpense': {
+      S.tab = 'home'; save(); render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    case 'cfIncome': openCfIncomeModal(+d.i === 1 ? 1 : 0); return;
+    case 'cfIncomeSave': {
+      var ii = +d.i === 1 ? 1 : 0;
+      var nmEl = document.getElementById('cfName');
+      var nm = ((nmEl && nmEl.value) || '').trim();
+      var amt = moneyVal('cfAmt');
+      if (!nm) nm = ii ? '아내' : '남편';
+      S.earners[ii] = nm.slice(0, 8);
+      var rec = cfRec(S.month);
+      rec.inc[ii] = amt;
+      saveNow(); closeModal(); render();
+      toast(nm + ' 소득 ' + won(amt) + '으로 적었어요');
+      return;
+    }
+    case 'cfItemAdd': openCfItemModal(d.b); return;
+    case 'cfItemEdit': openCfItemModal(d.b, d.id); return;
+    case 'cfItemSave': {
+      var bk = d.b === 'sav' ? 'sav' : 'non';
+      var nameEl = document.getElementById('cfItemName');
+      var itemName = ((nameEl && nameEl.value) || '').trim();
+      var itemAmt = moneyVal('cfItemAmt');
+      if (!itemName){ toast('이름을 적어 주세요'); return; }
+      var r2 = cfRec(S.month);
+      if (!r2[bk]) r2[bk] = [];
+      if (d.id){
+        var found = null;
+        r2[bk].forEach(function(x){ if (x.id === d.id) found = x; });
+        if (!found){ toast('항목을 찾을 수 없어요'); closeModal(); render(); return; }
+        found.name = itemName.slice(0, 20); found.amount = itemAmt;
+      } else {
+        r2[bk].push({ id: uid(), name: itemName.slice(0, 20), amount: itemAmt });
+      }
+      saveNow(); closeModal(); render();
+      toast((bk === 'sav' ? '저축' : '비소비지출') + '에 ' + itemName + ' ' + won(itemAmt) + ' 을 더했어요');
+      return;
+    }
+    case 'cfItemDel': {
+      var bk2 = d.b === 'sav' ? 'sav' : 'non';
+      var r3 = S.cf[S.month];
+      if (r3) r3[bk2] = (r3[bk2] || []).filter(function(x){ return x.id !== d.id; });
+      saveNow(); closeModal(); render();
+      toast('항목을 지웠어요');
+      return;
+    }
+    case 'cfImport': openImportModal(d.b); return;
+    case 'impPick': {
+      var fid = d.id;
+      impSel[fid] = !impSel[fid];
+      if (el.classList) el.classList.toggle('on', !!impSel[fid]);
+      var ck = el.querySelector('.chk');
+      if (ck) ck.classList.toggle('on', !!impSel[fid]);
+      return;
+    }
+    case 'impBucket': {
+      impBucket = d.b === 'sav' ? 'sav' : 'non';
+      var box = el.parentNode;
+      if (box){
+        Array.prototype.forEach.call(box.children, function(c){ c.classList.remove('on'); });
+      }
+      if (el.classList) el.classList.add('on');
+      return;
+    }
+    case 'impSave': {
+      var target = cfRec(S.month);
+      if (!target[impBucket]) target[impBucket] = [];
+      var existing = target.non.concat(target.sav).map(function(x){ return normName(x.name); });
+      var added = 0;
+      S.fixed.forEach(function(f){
+        if (!impSel[f.id]) return;
+        var key = normName(f.name);
+        if (existing.indexOf(key) >= 0) return;
+        target[impBucket].push({ id: uid(), name: f.name, amount: +f.amount || 0 });
+        existing.push(key);
+        added++;
+      });
+      saveNow(); closeModal(); render();
+      toast(added ? '고정지출 ' + added + '개를 ' + (impBucket === 'sav' ? '저축' : '비소비지출') + '에 넣었어요' : '새로 넣을 항목이 없어요');
+      return;
+    }
+    case 'cfCopyPrev': {
+      var prev = prevCfMonth(S.month);
+      if (!prev){ toast('가져올 지난 기록이 없어요'); return; }
+      var src = S.cf[prev], dst = cfRec(S.month);
+      dst.inc = [+src.inc[0] || 0, +src.inc[1] || 0];
+      dst.ins = +src.ins || 0;
+      dst.non = src.non.map(function(x){ return { id: uid(), name: x.name, amount: x.amount }; });
+      dst.sav = src.sav.map(function(x){ return { id: uid(), name: x.name, amount: x.amount }; });
+      saveNow(); render();
+      toast(monthLabel(prev) + ' 값을 그대로 가져왔어요');
+      return;
+    }
+    case 'asOfEdit': openAsOfModal(); return;
+    case 'asOfSave': {
+      var dsel = document.getElementById('asOfDate');
+      var dv = (dsel && dsel.value) || '';
+      S.assets.asOf = /^\d{4}-\d{2}-\d{2}$/.test(dv) ? dv : '';
+      saveNow(); closeModal(); render();
+      toast(S.assets.asOf ? '기준일을 ' + S.assets.asOf + '로 남겼어요' : '기준일을 비웠어요');
+      return;
+    }
+    case 'assetEdit': openAssetModal(d.k); return;
+    case 'assetSave': {
+      if (!S.assets.vals[d.k] && S.assets.vals[d.k] !== 0) return;
+      S.assets.vals[d.k] = moneyVal('asVal');
+      S.assets.monthly[d.k] = moneyVal('asMon');
+      if (!S.assets.asOf) S.assets.asOf = dateKey(new Date());
+      saveNow(); closeModal(); render();
+      toast('자산 금액을 저장했어요');
+      return;
+    }
+    case 'assetClear': {
+      if (S.assets.vals[d.k] != null) S.assets.vals[d.k] = 0;
+      if (S.assets.monthly[d.k] != null) S.assets.monthly[d.k] = 0;
+      saveNow(); closeModal(); render();
+      toast('0원으로 비웠어요');
+      return;
+    }
+    case 'debtAdd': openDebtModal(); return;
+    case 'debtEdit': openDebtModal(d.id); return;
+    case 'debtSave': {
+      var dnEl = document.getElementById('debtName');
+      var dn = ((dnEl && dnEl.value) || '').trim();
+      var dbal = moneyVal('debtBal');
+      var dmon = moneyVal('debtMon');
+      var dtermEl = document.getElementById('debtTerm');
+      var dterm = ((dtermEl && dtermEl.value) || '').trim();
+      var drateEl = document.getElementById('debtRate');
+      var drate = Math.max(0, Math.min(99, parseFloat(String((drateEl && drateEl.value) || '').replace(/[^0-9.]/g, '')) || 0));
+      if (!dn){ toast('상품명을 적어 주세요'); return; }
+      if (d.id){
+        var de = null;
+        S.debts.forEach(function(x){ if (x.id === d.id) de = x; });
+        if (!de){ toast('대출을 찾을 수 없어요'); closeModal(); render(); return; }
+        de.name = dn.slice(0, 20); de.balance = dbal; de.monthly = dmon; de.term = dterm; de.rate = drate;
+      } else {
+        S.debts.push({ id: uid(), name: dn.slice(0, 20), balance: dbal, monthly: dmon, term: dterm, rate: drate });
+      }
+      if (!S.assets.asOf && (dbal > 0)) S.assets.asOf = dateKey(new Date());
+      saveNow(); closeModal(); render();
+      toast('대출을 저장했어요 · ' + won(dbal));
+      return;
+    }
+    case 'debtDel': {
+      S.debts = S.debts.filter(function(x){ return x.id !== d.id; });
+      saveNow(); closeModal(); render();
+      toast('대출을 지웠어요');
+      return;
+    }
+    case 'insEdit': openInsModal(); return;
+    case 'insSave': {
+      var rec4 = cfRec(S.month);
+      rec4.ins = moneyVal('insAmt');
+      saveNow(); closeModal(); render();
+      toast('보험료 ' + won(rec4.ins) + '으로 적었어요');
+      return;
+    }
+
     /* --- 설정 --- */
     case 'backup': {
       try {
@@ -1451,7 +2330,8 @@ probeStorage();
 load();
 S.month = ymKey(new Date());
 S.year = new Date().getFullYear();
-if (['home','fixed','cats','year'].indexOf(S.tab) < 0) S.tab = 'home';
+if (['home','fixed','cats','year','finance'].indexOf(S.tab) < 0) S.tab = 'home';
+if (['cf','assets','ratios'].indexOf(S.finTab) < 0) S.finTab = 'cf';
 render();
 window.addEventListener('beforeunload', saveNow);
 document.addEventListener('visibilitychange', function(){ if (document.hidden) saveNow(); });
